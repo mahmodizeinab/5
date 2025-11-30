@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون درس بلدرچین و برزگر</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .quiz-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .background-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Animated farm background */
+    .sky {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 100%);
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(to bottom, #90EE90 0%, #7CB342 100%);
+    }
+
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.8;
+      animation: floatCloud 20s linear infinite;
+    }
+
+    .cloud1 { width: 80px; height: 30px; top: 10%; left: -100px; animation-duration: 25s; }
+    .cloud2 { width: 100px; height: 40px; top: 20%; left: -150px; animation-duration: 30s; }
+    .cloud3 { width: 70px; height: 25px; top: 15%; left: -120px; animation-duration: 35s; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 200px)); }
+    }
+
+    .wheat-field {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 35%;
+      background: repeating-linear-gradient(
+        90deg,
+        #F4E04D 0px,
+        #E6D845 10px,
+        #F4E04D 20px
+      );
+      opacity: 0.3;
+    }
+
+    .decorative-bird {
+      position: absolute;
+      font-size: 2.5em;
+      animation: birdFly 4s ease-in-out infinite;
+    }
+
+    @keyframes birdFly {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-5deg); }
+    }
+
+    .bird-left { top: 12%; left: 8%; animation-delay: 0s; }
+    .bird-right { top: 18%; right: 10%; animation-delay: 1.5s; }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3%;
+    }
+
+    .slide-container {
+      width: 100%;
+      max-width: 850px;
+      height: auto;
+      max-height: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: slideAppear 0.6s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes slideAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 6%;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+      border: 4px solid #FFB347;
+    }
+
+    /* Title Slide */
+    .title-card {
+      text-align: center;
+      border-color: #FF6B9D;
+    }
+
+    .title-emoji {
+      font-size: 5em;
+      margin-bottom: 20px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .main-title {
+      font-size: 2.8em;
+      color: #2C3E50;
+      margin: 20px 0;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .sub-title {
+      font-size: 1.6em;
+      color: #546E7A;
+      margin-top: 15px;
+    }
+
+    .decorative-line {
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(to right, #FF6B9D, #FFB347, #4FC3F7);
+      margin: 25px auto;
+      border-radius: 2px;
+    }
+
+    /* Question Slide */
+    .question-card {
+      border-color: #4FC3F7;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .question-badge {
+      background: linear-gradient(135deg, #FF6B9D 0%, #FF8E53 100%);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    }
+
+    .question-icon {
+      font-size: 3em;
+      animation: wiggle 3s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    .question-text {
+      font-size: 2em;
+      color: #2C3E50;
+      margin: 25px 0 30px 0;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .option-button {
+      background: white;
+      border: 3px solid #4FC3F7;
+      color: #2C3E50;
+      padding: 20px 25px;
+      border-radius: 18px;
+      font-size: 1.4em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: right;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+      box-shadow: 0 4px 12px rgba(79, 195, 247, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transition: left 0.5s;
+    }
+
+    .option-button:hover:not(.correct):not(.incorrect):not(.disabled) {
+      transform: translateX(-5px);
+      border-color: #FFB347;
+      box-shadow: 0 6px 20px rgba(255, 179, 71, 0.4);
+    }
+
+    .option-button:hover::before {
+      left: 100%;
+    }
+
+    .option-button.correct {
+      background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+      border-color: #43A047;
+      color: white;
+      animation: correctShake 0.6s ease;
+      transform: scale(1.02);
+    }
+
+    .option-button.incorrect {
+      background: linear-gradient(135deg, #EF5350 0%, #E53935 100%);
+      border-color: #E53935;
+      color: white;
+      animation: incorrectShake 0.5s ease;
+    }
+
+    .option-button.disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @keyframes correctShake {
+      0%, 100% { transform: scale(1.02) rotate(0deg); }
+      25% { transform: scale(1.05) rotate(1deg); }
+      75% { transform: scale(1.05) rotate(-1deg); }
+    }
+
+    @keyframes incorrectShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-8px); }
+    }
+
+    /* End Slide */
+    .end-card {
+      text-align: center;
+      border-color: #66BB6A;
+    }
+
+    .celebration-emoji {
+      font-size: 6em;
+      margin-bottom: 25px;
+      animation: spin 3s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(360deg) scale(1.1); }
+    }
+
+    .end-title {
+      font-size: 3em;
+      color: #2C3E50;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .score-box {
+      background: linear-gradient(135deg, #FFD54F 0%, #FFA726 100%);
+      color: white;
+      padding: 20px 40px;
+      border-radius: 20px;
+      font-size: 1.8em;
+      font-weight: bold;
+      margin: 25px auto;
+      display: inline-block;
+      box-shadow: 0 6px 20px rgba(255, 167, 38, 0.4);
+    }
+
+    .trophy-line {
+      font-size: 3em;
+      margin: 20px 0;
+    }
+
+    .restart-button {
+      background: linear-gradient(135deg, #FF6B9D 0%, #FF8E53 100%);
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      border-radius: 25px;
+      font-size: 1.5em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+      box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+      margin-top: 20px;
+    }
+
+    .restart-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+    }
+
+    .restart-button:active {
+      transform: translateY(-1px);
+    }
+
+
+
+    /* Progress Bar */
+    .progress-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.5);
+      z-index: 100;
+      border-radius: 0 0 5px 5px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, #FF6B9D, #FFB347, #4FC3F7, #66BB6A);
+      transition: width 0.4s ease;
+      border-radius: 0 0 5px 5px;
+    }
+
+    @media (max-width: 768px) {
+      .main-title { font-size: 2em; }
+      .sub-title { font-size: 1.2em; }
+      .question-text { font-size: 1.5em; }
+      .option-button { font-size: 1.2em; padding: 15px 20px; }
+      .end-title { font-size: 2.2em; }
+      .restart-button { font-size: 1.3em; padding: 15px 35px; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="quiz-wrapper"><!-- Background Layer -->
+   <div class="background-layer">
+    <div class="sky">
+     <div class="cloud cloud1"></div>
+     <div class="cloud cloud2"></div>
+     <div class="cloud cloud3"></div>
+    </div>
+    <div class="ground"></div>
+    <div class="wheat-field"></div>
+    <div class="decorative-bird bird-left">
+     🐦
+    </div>
+    <div class="decorative-bird bird-right">
+     🦜
+    </div>
+   </div><!-- Progress Bar -->
+   <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+   </div><!-- Content Layer -->
+   <main class="content-layer">
+    <div class="slide-container"><!-- Title Slide -->
+     <div class="slide active">
+      <div class="card title-card">
+       <div class="title-emoji">
+        🌾🐦🚜
+       </div>
+       <h1 class="main-title" id="mainTitle">آزمون درس بلدرچین و برزگر</h1>
+       <div class="decorative-line"></div>
+       <h2 class="sub-title" id="subTitle">کلاس سوم - خانم محمودی‌فر</h2>
+       <div class="title-emoji">
+        🌻🦆🌿
+       </div><button class="restart-button" id="startBtn" style="margin-top: 30px;">🚀 شروع آزمون</button>
+      </div>
+     </div><!-- Question 1 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۱</span> <span class="question-icon">🚜</span>
+       </div>
+       <div class="question-text">
+        معنی کلمه «برزگر» چیست؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="false">الف) بنّا</button> <button class="option-button" data-correct="true">ب) کشاورز</button> <button class="option-button" data-correct="false">ج) نانوا</button>
+       </div>
+      </div>
+     </div><!-- Question 2 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۲</span> <span class="question-icon">🏡</span>
+       </div>
+       <div class="question-text">
+        کلمه «آشیانه» به چه معناست؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="false">الف) آسمان</button> <button class="option-button" data-correct="false">ب) شاخه درخت</button> <button class="option-button" data-correct="true">ج) لانه</button>
+       </div>
+      </div>
+     </div><!-- Question 3 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۳</span> <span class="question-icon">👨‍👩‍👧‍👦</span>
+       </div>
+       <div class="question-text">
+        هم‌معنی کلمه «خویشان» کدام است؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="true">الف) بستگان</button> <button class="option-button" data-correct="false">ب) دوستان</button> <button class="option-button" data-correct="false">ج) همسایگان</button>
+       </div>
+      </div>
+     </div><!-- Question 4 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۴</span> <span class="question-icon">😌</span>
+       </div>
+       <div class="question-text">
+        مخالف کلمه «نگران» کدام گزینه است؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="false">الف) ناراحت</button> <button class="option-button" data-correct="true">ب) آرام</button> <button class="option-button" data-correct="false">ج) عصبانی</button>
+       </div>
+      </div>
+     </div><!-- Question 5 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۵</span> <span class="question-icon">🎬</span>
+       </div>
+       <div class="question-text">
+        متضاد کلمه «پایان» چیست؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="true">الف) آغاز</button> <button class="option-button" data-correct="false">ب) انجام</button> <button class="option-button" data-correct="false">ج) آخر</button>
+       </div>
+      </div>
+     </div><!-- Question 6 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۶</span> <span class="question-icon">🛡️</span>
+       </div>
+       <div class="question-text">
+        مخالف کلمه «خطرناک» کدام است؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="false">الف) ترسناک</button> <button class="option-button" data-correct="true">ب) امن</button> <button class="option-button" data-correct="false">ج) دشوار</button>
+       </div>
+      </div>
+     </div><!-- Question 7 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۷</span> <span class="question-icon">⏰</span>
+       </div>
+       <div class="question-text">
+        هم‌خانواده کلمه «انتظار» کدام گزینه است؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="false">الف) ناظم</button> <button class="option-button" data-correct="false">ب) تمیز</button> <button class="option-button" data-correct="true">ج) منتظر</button>
+       </div>
+      </div>
+     </div><!-- Question 8 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۸</span> <span class="question-icon">⚡</span>
+       </div>
+       <div class="question-text">
+        کلمه «فعال» با کدام کلمه هم‌خانواده است؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="true">الف) فعالیت</button> <button class="option-button" data-correct="false">ب) فردا</button> <button class="option-button" data-correct="false">ج) فلفل</button>
+       </div>
+      </div>
+     </div><!-- Question 9 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۹</span> <span class="question-icon">🌾</span>
+       </div>
+       <div class="question-text">
+        معنی کلمه «دِرو کردن» چیست؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="false">الف) کاشتن دانه</button> <button class="option-button" data-correct="true">ب) چیدن گیاهان</button> <button class="option-button" data-correct="false">ج) آب دادن</button>
+       </div>
+      </div>
+     </div><!-- Question 10 -->
+     <div class="slide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-badge">سوال ۱۰</span> <span class="question-icon">💖</span>
+       </div>
+       <div class="question-text">
+        هم‌خانواده کلمه «عزیز» چیست؟
+       </div>
+       <div class="options-grid"><button class="option-button" data-correct="true">الف) عزت</button> <button class="option-button" data-correct="false">ب) لذیذ</button> <button class="option-button" data-correct="false">ج) ریز</button>
+       </div>
+      </div>
+     </div><!-- End Slide -->
+     <div class="slide">
+      <div class="card end-card">
+       <div class="celebration-emoji">
+        🎉
+       </div>
+       <h1 class="end-title" id="endTitle">عالی بود بچه‌ها!</h1>
+       <div class="score-box"><span id="scoreDisplay">نمره: 0 از 10</span>
+       </div>
+       <div class="time-box" style="background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%); color: white; padding: 15px 35px; border-radius: 18px; font-size: 1.4em; font-weight: bold; margin: 20px auto; display: inline-block; box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);"><span id="timeDisplay">زمان: 0 دقیقه و 0 ثانیه</span>
+       </div>
+       <div class="feedback-message" style="font-size: 1.6em; color: #2C3E50; margin: 20px 0; font-weight: 600; line-height: 1.6;"><span id="feedbackMessage"></span>
+       </div>
+       <div class="trophy-line">
+        🏆✨🌟
+       </div><button class="restart-button" id="restartBtn">🔄 شروع مجدد</button>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      quiz_title: "آزمون درس بلدرچین و برزگر",
+      quiz_subtitle: "کلاس سوم - خانم محمودی‌فر",
+      end_message: "عالی بود بچه‌ها!",
+      background_color: "#87CEEB",
+      surface_color: "#FFFFFF",
+      text_color: "#2C3E50",
+      primary_action_color: "#4FC3F7",
+      secondary_action_color: "#FFB347"
+    };
+
+    let currentSlide = 0;
+    let score = 0;
+    let answeredQuestions = new Set();
+    const totalSlides = 12;
+    const totalQuestions = 10;
+    const slides = document.querySelectorAll('.slide');
+    let startTime = null;
+    let endTime = null;
+
+    // Create audio context for sound effects
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Function to play correct answer sound (happy chime)
+    function playCorrectSound() {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+      oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+      oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+      
+      gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.5);
+    }
+
+    // Function to play incorrect answer sound (buzz)
+    function playIncorrectSound() {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.type = 'sawtooth';
+      oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+      oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+      
+      gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.3);
+    }
+
+    async function onConfigChange(config) {
+      const quizTitle = config.quiz_title || defaultConfig.quiz_title;
+      const quizSubtitle = config.quiz_subtitle || defaultConfig.quiz_subtitle;
+      const endMessage = config.end_message || defaultConfig.end_message;
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      document.getElementById('mainTitle').textContent = quizTitle;
+      document.getElementById('subTitle').textContent = quizSubtitle;
+      document.getElementById('endTitle').textContent = endMessage;
+
+      document.querySelector('.sky').style.background = `linear-gradient(to bottom, ${backgroundColor} 0%, #B0E0E6 100%)`;
+      
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.background = surfaceColor;
+      });
+
+      document.querySelectorAll('.main-title, .sub-title, .question-text, .end-title').forEach(el => {
+        el.style.color = textColor;
+      });
+
+      document.querySelectorAll('.option-button:not(.correct):not(.incorrect)').forEach(btn => {
+        btn.style.borderColor = primaryActionColor;
+      });
+
+      document.querySelectorAll('.nav-button').forEach(btn => {
+        btn.style.borderColor = primaryActionColor;
+      });
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.borderColor = secondaryActionColor;
+      });
+    }
+
+    function updateProgress() {
+      const progress = (currentSlide / (totalSlides - 1)) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    function showSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[index].classList.add('active');
+      currentSlide = index;
+
+      // Start timer when moving to first question
+      if (index === 1 && startTime === null) {
+        startTime = Date.now();
+      }
+
+      updateProgress();
+
+      if (index === totalSlides - 1) {
+        endTime = Date.now();
+        const timeTaken = Math.floor((endTime - startTime) / 1000);
+        const minutes = Math.floor(timeTaken / 60);
+        const seconds = timeTaken % 60;
+        
+        document.getElementById('scoreDisplay').textContent = `نمره: ${score} از ${totalQuestions}`;
+        document.getElementById('timeDisplay').textContent = `زمان: ${minutes} دقیقه و ${seconds} ثانیه`;
+        
+        // Generate feedback message
+        let feedback = '';
+        const percentage = (score / totalQuestions) * 100;
+        
+        if (percentage === 100) {
+          feedback = 'عالی! تمام سوالات را درست پاسخ دادی! 🌟';
+        } else if (percentage >= 80) {
+          feedback = 'آفرین! خیلی خوب بود! 🎉';
+        } else if (percentage >= 60) {
+          feedback = 'خوب بود! با تمرین بیشتر بهتر می‌شوی! 💪';
+        } else if (percentage >= 40) {
+          feedback = 'خب بود! درس‌ها را دوباره مرور کن! 📚';
+        } else {
+          feedback = 'نیاز به تمرین بیشتری داری! دوباره تلاش کن! 🌱';
+        }
+        
+        document.getElementById('feedbackMessage').textContent = feedback;
+      }
+    }
+
+    function resetQuiz() {
+      currentSlide = 0;
+      score = 0;
+      answeredQuestions.clear();
+      startTime = null;
+      endTime = null;
+
+      document.querySelectorAll('.option-button').forEach(btn => {
+        btn.classList.remove('correct', 'incorrect', 'disabled');
+      });
+
+      showSlide(0);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      showSlide(1);
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      resetQuiz();
+    });
+
+    document.querySelectorAll('.option-button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const questionSlideIndex = currentSlide;
+        
+        if (answeredQuestions.has(questionSlideIndex)) {
+          return;
+        }
+
+        const isCorrect = this.getAttribute('data-correct') === 'true';
+        const allOptions = this.parentElement.querySelectorAll('.option-button');
+
+        allOptions.forEach(option => {
+          option.classList.add('disabled');
+          if (option.getAttribute('data-correct') === 'true') {
+            option.classList.add('correct');
+          }
+        });
+
+        if (isCorrect) {
+          score++;
+          playCorrectSound();
+        } else {
+          this.classList.add('incorrect');
+          playIncorrectSound();
+        }
+
+        answeredQuestions.add(questionSlideIndex);
+
+        setTimeout(() => {
+          if (currentSlide < totalSlides - 1) {
+            showSlide(currentSlide + 1);
+          }
+        }, 1800);
+      });
+    });
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["quiz_subtitle", config.quiz_subtitle || defaultConfig.quiz_subtitle],
+          ["end_message", config.end_message || defaultConfig.end_message]
+        ])
+      });
+    }
+
+    onConfigChange(defaultConfig);
+    updateProgress();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a68a33252276640',t:'MTc2NDQ4NzgwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
